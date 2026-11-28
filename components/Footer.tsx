@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/cultreboat/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/cultre-boat" },
-  { label: "Facebook", href: "https://www.facebook.com/CultreBoat/" },
-];
+import { socials } from "@/lib/site";
 
 // The year is worked out once at build time and cached.
 // Each new deploy refreshes it.
