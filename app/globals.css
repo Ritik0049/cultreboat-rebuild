@@ -8,8 +8,8 @@
   --color-paper-2: #ede5d8;
   --color-ink: #1a1f24;
   --color-muted: #56616b;
-  --color-accent: #c4552a;
-  --color-accent-dark: #a64420;
+  --color-accent: #b44d24;
+  --color-accent-dark: #963d1b;
 
   --animate-marquee: marquee 60s linear infinite;
   @keyframes marquee {

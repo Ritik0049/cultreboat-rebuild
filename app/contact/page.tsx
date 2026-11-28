@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { socials } from "@/lib/site";
 
+const description = "Tell Cultre Boat about your project and find out how we can help your brand grow.";
+
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Tell Cultre Boat about your project and find out how we can help your brand grow.",
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: { title: "Contact Cultre Boat", description, url: "/contact" },
 };
 
 const nextSteps = [

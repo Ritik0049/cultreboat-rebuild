@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
+const description =
+  "Cultre Boat is a Delhi creative studio with 10+ years and 50+ brands across brand strategy, design, PR and social.";
+
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Cultre Boat is a Delhi creative studio with 10+ years and 50+ brands across brand strategy, design, PR and social.",
+  description,
+  alternates: { canonical: "/about" },
+  openGraph: { title: "About Cultre Boat", description, url: "/about" },
 };
 
 const stats = [
