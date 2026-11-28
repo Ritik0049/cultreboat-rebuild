@@ -23,6 +23,67 @@ const photos = [
   { src: "/images/bts-3.jpg", alt: "DESCRIBE PHOTO 3", caption: "Behind the camera" },
 ];
 
+const services = [
+  {
+    tag: "Design",
+    title: "Brands people remember",
+    text: "Brand identity, tone of voice, positioning, visual vocabulary, and print and digital design.",
+    href: "https://www.cultreboat.com/design",
+  },
+  {
+    tag: "PR",
+    title: "Stories that get placed",
+    text: "Celebrity sourcing, media and stylist relationships, influencer collaborations, and press coverage.",
+    href: "https://www.cultreboat.com/PR",
+  },
+  {
+    tag: "Social",
+    title: "Brands built on social",
+    text: "Content and community across fashion, beauty, food, lifestyle and home brands.",
+    href: "https://www.cultreboat.com/social-scroll",
+  },
+];
+
+const steps = [
+  { title: "Decode the brand", text: "Positioning and strategy: who you are, who you're for, and why it matters." },
+  { title: "Shape the identity", text: "A visual identity and tone of voice that make the brand recognisable." },
+  { title: "Create across media", text: "Print and digital design, campaigns and collateral." },
+  { title: "Amplify and grow", text: "Content, influencer collaborations and ongoing consultancy." },
+];
+
+// Client names from their Social page
+const clientsRow1 = [
+  "Gur Organics", "Koe Beauty", "Devans Coffee", "The Belgian Fries Co", "Fashionably Pernia",
+  "Kalista Studio", "Masala Synergy", "Gaon Restaurants", "Dayal Opticals", "Poppy Paro",
+  "Shaadi Ka Ladoo", "Vasansi Jaipur", "Zevar by Geeta",
+];
+const clientsRow2 = [
+  "Pernia's Pop-Up Shop", "Amayra by Bagrecha Gems", "Waby Saby", "Love to Bag", "Sewtable Clothing",
+  "The Monk", "Oddcat", "Okami", "Healix", "Dhartii", "Buta", "Liz Paul", "Supria Munjal",
+];
+
+// One scrolling row. The list is rendered twice for a seamless loop;
+// the copy is aria-hidden so screen readers hear each name once.
+function ClientRow({ names, reverse = false }: { names: string[]; reverse?: boolean }) {
+  const item = "flex items-center gap-10 whitespace-nowrap px-5 font-display text-2xl md:text-3xl after:text-sm after:text-accent after:content-['✦']";
+  return (
+    <div className="overflow-hidden py-2">
+      <div
+        className={`flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto ${
+          reverse ? "text-navy [animation-direction:reverse] [animation-duration:70s]" : ""
+        }`}
+      >
+        <ul className="flex motion-reduce:flex-wrap">
+          {names.map((n) => <li key={n} className={item}>{n}</li>)}
+        </ul>
+        <ul className="flex motion-reduce:hidden" aria-hidden="true">
+          {names.map((n) => <li key={n} className={item}>{n}</li>)}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <main id="main">
@@ -117,7 +178,81 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Step 3B: services, how we work, clients, CTA */}
+            {/* ---------- What we do ---------- */}
+      <section className="bg-navy-deep py-16 text-paper md:py-24">
+        <div className="wrap">
+          <span className="eyebrow text-[#f0a47f]">What we do</span>
+          <h2 className="max-w-2xl text-4xl md:text-5xl">Three crafts under one roof</h2>
+          <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+            {services.map((s) => (
+              <li key={s.tag}>
+                <a
+                  href={s.href}
+                  className="flex h-full flex-col rounded-2xl border border-paper/20 p-8 transition-colors hover:border-paper/50 hover:bg-paper/5"
+                >
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#f0a47f]">{s.tag}</span>
+                  <h3 className="mb-3 mt-3 text-3xl">{s.title}</h3>
+                  <p className="flex-1 text-paper/75">{s.text}</p>
+                  <span className="mt-6 font-bold">
+                    See {s.tag} work <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- How we work ---------- */}
+      <section id="how-we-work" className="wrap scroll-mt-24 py-16 md:py-24">
+        <span className="eyebrow">How we work</span>
+        <h2 className="max-w-2xl text-4xl md:text-5xl">Four steps from first call to growth</h2>
+        <ol className="mt-10 grid lg:grid-cols-4 lg:gap-8">
+          {steps.map((step, i) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-ink/15 py-7 lg:grid-cols-1 lg:border-t-2 lg:border-ink"
+            >
+              {/* aria-hidden: the <ol> already tells screen readers the number */}
+              <span aria-hidden="true" className="font-display text-2xl text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="mb-2 text-2xl">{step.title}</h3>
+                <p className="text-muted">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ---------- Clients ---------- */}
+      <section className="bg-paper-2 py-16 md:py-24">
+        <div className="wrap mb-8">
+          <span className="eyebrow">Brands we&apos;ve worked with</span>
+          <h2 className="max-w-2xl text-4xl md:text-5xl">50+ brands, from fashion to food</h2>
+        </div>
+        <ClientRow names={clientsRow1} />
+        <ClientRow names={clientsRow2} reverse />
+        <p className="wrap mt-8">
+          <a href="https://www.cultreboat.com/social-scroll" className="font-bold underline underline-offset-4">
+            See the full client list <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </section>
+
+      {/* ---------- CTA ---------- */}
+      <section className="wrap py-16 md:py-24">
+        <div className="grid items-center gap-6 rounded-3xl bg-accent p-10 text-white md:p-16 lg:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className="text-4xl md:text-5xl">Got a story worth telling?</h2>
+            <p className="mt-3 text-lg text-white/90">Tell us about your brand and we&apos;ll show you how we&apos;d tell it.</p>
+          </div>
+          <Link href="/contact" className="btn bg-paper text-navy-deep hover:bg-white">
+            Start a project <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

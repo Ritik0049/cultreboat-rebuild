@@ -10,6 +10,12 @@
   --color-muted: #56616b;
   --color-accent: #c4552a;
   --color-accent-dark: #a64420;
+
+  --animate-marquee: marquee 60s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 /* "inline" because these point at next/font variables */
